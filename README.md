@@ -39,7 +39,7 @@ This project is intended for educational and personal use.
 
 ## Program Screenshots
 
-The images in the images-in-program folder are included below as program output examples:
+The images are included below as program output examples:
 
 ![Image 1](./images/image_1.png)
 ![Image 2](./images/image_2.png)
