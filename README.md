@@ -1,4 +1,4 @@
-# OPGOdev1
+# Introduction to Game Programming Project: Space Shooter Game
 
 A 2D space shooter game built with Unity, featuring fast-paced gameplay, enemy waves, shooting mechanics, and a space-themed action experience.
 
