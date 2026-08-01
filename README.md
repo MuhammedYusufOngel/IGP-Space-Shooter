@@ -1,8 +1,4 @@
-<<<<<<< HEAD
 # IGP Space Shooter
-=======
-# Introduction to Game Programming Project: Space Shooter Game
->>>>>>> 5fd920c1348ba74444a85a52925019d3e810ba98
 
 IGP Space Shooter is a 2D side-scrolling space shooter game developed using Unity. The project aims to provide an engaging arcade-style experience where players navigate a spaceship, dodge or destroy incoming asteroids and enemy spacecraft, and aim for the highest score through a dynamic combo multiplier system.
 
@@ -50,7 +46,6 @@ Project/
 
 ## Installation and Execution
 
-<<<<<<< HEAD
 1.  Download and install [Unity Hub](https://unity.com/download) and a compatible Unity Editor version (recommended 2022+).
 2.  Clone or download this repository to your local machine.
 3.  Open Unity Hub, click on **Add**, and select the project folder (`IGP-Space-Shooter`).
@@ -86,10 +81,3 @@ During the development process of this project, AI-assisted tools were utilized 
 * **GitHub:** [https://github.com/MuhammedYusufOngel](https://github.com/MuhammedYusufOngel)
 * **LinkedIn:** [https://www.linkedin.com/in/muhammed-yusuf-öngel-56a399302/](https://www.linkedin.com/in/muhammed-yusuf-öngel-56a399302/)
 * **Portfolio:** [https://muhammedyusufongel.github.io](https://muhammedyusufongel.github.io)
-=======
-The images are included below as program output examples:
-
-![Image 1](./images/image_1.png)
-![Image 2](./images/image_2.png)
-![Image 3](./images/image_3.png)
->>>>>>> 5fd920c1348ba74444a85a52925019d3e810ba98
