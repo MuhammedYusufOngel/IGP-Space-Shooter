@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # IGP Space Shooter
 =======
 # Introduction to Game Programming Project: Space Shooter Game
@@ -49,6 +50,7 @@ Project/
 
 ## Installation and Execution
 
+<<<<<<< HEAD
 1.  Download and install [Unity Hub](https://unity.com/download) and a compatible Unity Editor version (recommended 2022+).
 2.  Clone or download this repository to your local machine.
 3.  Open Unity Hub, click on **Add**, and select the project folder (`IGP-Space-Shooter`).
@@ -83,7 +85,9 @@ During the development process of this project, AI-assisted tools were utilized 
 * **Assets:** [https://assetstore.unity.com/packages/2d/characters/warped-space-shooter-181590](https://assetstore.unity.com/packages/2d/characters/warped-space-shooter-181590)
 * **GitHub:** [https://github.com/MuhammedYusufOngel](https://github.com/MuhammedYusufOngel)
 * **LinkedIn:** [https://www.linkedin.com/in/muhammed-yusuf-öngel-56a399302/](https://www.linkedin.com/in/muhammed-yusuf-öngel-56a399302/)
-* **Portfolio:** [https://muhammedyusufongel.github.io](https://muhammedyusufongel.github.io)The images are included below as program output examples:
+* **Portfolio:** [https://muhammedyusufongel.github.io](https://muhammedyusufongel.github.io)
+=======
+The images are included below as program output examples:
 
 ![Image 1](./images/image_1.png)
 ![Image 2](./images/image_2.png)
