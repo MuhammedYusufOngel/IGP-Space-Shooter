@@ -5,6 +5,7 @@ using UnityEngine;
 
 public class ArkaplanKod : MonoBehaviour
 {
+    [Header("Parallax Katmanları")]
     public Transform ArkaPlan;
     public float ArkaPlanHiz = 0.1f;
 
@@ -14,6 +15,7 @@ public class ArkaplanKod : MonoBehaviour
     public Transform Gezegen;
     public float GezegenHiz = 0.05f;
 
+    [Header("Düşman Prefabları")]
     public GameObject meteor;
     public GameObject dusman1;
     public GameObject yarasa;
@@ -23,7 +25,14 @@ public class ArkaplanKod : MonoBehaviour
     ArrayList dusmanlar = new ArrayList();
     int dusman_sayac = 0;
 
-    private float _donguSuresi = 0.0f;
+    // Parallax: Her katmanın sprite genişliği ve başlangıç konumları
+    private float _arkaplanGenislik;
+    private float _yildizlarGenislik;
+    private float _gezegenGenislik;
+
+    private Vector3 _arkaplanBaslangic;
+    private Vector3 _yildizlarBaslangic;
+    private Vector3 _gezegenBaslangic;
 
     void Start()
     {
@@ -31,17 +40,39 @@ public class ArkaplanKod : MonoBehaviour
         value.Add(0.3);
         value.Add(-0.1);
         value.Add(-0.5);
+
+        // Parallax: Sprite genişliklerini al ve başlangıç pozisyonlarını kaydet
+        _arkaplanBaslangic = ArkaPlan.position;
+        _yildizlarBaslangic = Yildizlar.position;
+        _gezegenBaslangic = Gezegen.position;
+
+        SpriteRenderer arkaplanSR = ArkaPlan.GetComponent<SpriteRenderer>();
+        SpriteRenderer yildizlarSR = Yildizlar.GetComponent<SpriteRenderer>();
+        SpriteRenderer gezegenSR = Gezegen.GetComponent<SpriteRenderer>();
+
+        _arkaplanGenislik = arkaplanSR != null ? arkaplanSR.bounds.size.x : 10f;
+        _yildizlarGenislik = yildizlarSR != null ? yildizlarSR.bounds.size.x : 10f;
+        _gezegenGenislik  = gezegenSR  != null ? gezegenSR.bounds.size.x  : 10f;
     }
 
     // Update is called once per frame
     void Update()
     {
+        // Parallax: Farklı hızlarda sola kaydır
         ArkaPlan.position += Vector3.left * ArkaPlanHiz * Time.deltaTime;
         Yildizlar.position += Vector3.left * YildizlarHiz * Time.deltaTime;
         Gezegen.position += Vector3.left * GezegenHiz * Time.deltaTime;
 
+        // Parallax: Katman ekran dışına çıktığında başlangıç konumuna geri sar
+        ParallaxDongu(ArkaPlan, ref _arkaplanBaslangic, _arkaplanGenislik);
+        ParallaxDongu(Yildizlar, ref _yildizlarBaslangic, _yildizlarGenislik);
+        
+        if(Gezegen.position.x < -3.5f)
+        {
+            Gezegen.position = _gezegenBaslangic;
+        }
+
         elapsedTime += Time.deltaTime;
-        _donguSuresi += Time.deltaTime;
 
         if(elapsedTime > 2.0f)
         {
@@ -75,13 +106,19 @@ public class ArkaplanKod : MonoBehaviour
             }
             dusman.transform.position += Vector3.left * 0.5f * Time.deltaTime;
         }
+    }
 
-        if(_donguSuresi > 20.0f)
+    /// <summary>
+    /// Parallax döngüsü: Katman sprite genişliği kadar sola kaydığında
+    /// başlangıç konumuna geri döndürülerek sonsuz scroll efekti sağlanır.
+    /// </summary>
+    private void ParallaxDongu(Transform katman, ref Vector3 baslangic, float spriteGenislik)
+    {
+        // Katman, başlangıç noktasından sprite genişliği kadar sola kaydıysa geri sar
+        if (baslangic.x - katman.position.x >= spriteGenislik - 4f)
         {
-            ArkaPlan.position = new Vector3(2.0f, 0.0f, 0.0f);
-            Yildizlar.position = new Vector3(2.0f, 0.0f, 0.0f);
-            Gezegen.position = new Vector3(1.0f, -0.6f, 0.0f);
-            _donguSuresi = 0.0f;
+            float fark = baslangic.x - katman.position.x - spriteGenislik + 4f;
+            katman.position = new Vector3(baslangic.x - fark, katman.position.y, katman.position.z);
         }
     }
 }
